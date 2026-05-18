@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webenit | عالم الإلكترونيات المتكامل</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- شريط التنقل العلوي -->
+    <nav>
+        <div class="logo" onclick="showPage('home')">Webenit</div>
+        
+        <div class="search-bar">
+            <input type="text" id="searchInput" oninput="smartSearch()" placeholder="ابحث عن هاتف، آيباد، أجهزة تعليمية...">
+            <button><i class="fa fa-search"></i></button>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#" onclick="showPage('home')">الرئيسية</a></li>
+            <li><a href="#" onclick="showPage('products-page')">المنتجات</a></li>
+            <li><a href="#" onclick="showPage('wishlist-page')">المفضلة ❤️</a></li>
+            <li><a href="#" onclick="showPage('about')">من نحن</a></li>
+        </ul>
+
+        <div class="nav-icons">
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fa fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= صفحة الرئيسية ================= -->
+    <main id="home-section" class="page-section active">
+        <header class="hero">
+            <div class="hero-text">
+                <h1>مرحباً بكم في Webenit</h1>
+                <p>وجهتكم الأولى لأحدث الهواتف الخلوية، الأجهزة التعليمية، والحواسيب المحمولة بأفضل الأسعار في الأردن.</p>
+                <button class="btn-primary" onclick="showPage('products-page')">تصفح المنتجات الآن</button>
+            </div>
+        </header>
+
+        <!-- تصنيفات سريعة -->
+        <section class="categories-summary">
+            <h2>أقسام المتجر الرئيسية</h2>
+            <div class="cat-grid">
+                <div class="cat-card" onclick="filterCategory('الهواتف الخلوية')"><i class="fa fa-mobile-alt"></i> <h3>الهواتف الخلوية</h3></div>
+                <div class="cat-card" onclick="filterCategory('الأجهزة التعليمية')"><i class="fa fa-graduation-cap"></i> <h3>الأجهزة التعليمية</h3></div>
+                <div class="cat-card" onclick="filterCategory('الحواسيب المحمولة')"><i class="fa fa-laptop"></i> <h3>الحواسيب المحمولة</h3></div>
+                <div class="cat-card" onclick="filterCategory('الأجهزة اللوحية')"><i class="fa fa-tablet-alt"></i> <h3>الألواح والآيباد</h3></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= صفحة المنتجات ================= -->
+    <main id="products-page-section" class="page-section">
+        <section class="container">
+            <h2 class="section-title">معرض المنتجات الشامل</h2>
+            
+            <!-- أزرار الفلترة السريعة -->
+            <div class="filter-buttons">
+                <button onclick="filterCategory('الكل')" class="filter-btn active">الكل</button>
+                <button onclick="filterCategory('الهواتف الخلوية')" class="filter-btn">الهواتف الخلوية</button>
+                <button onclick="filterCategory('الأجهزة الكهربائية')" class="filter-btn">الأجهزة الكهربائية</button>
+                <button onclick="filterCategory('الأجهزة التعليمية')" class="filter-btn">الأجهزة التعليمية</button>
+                <button onclick="filterCategory('الحواسيب المحمولة')" class="filter-btn">الحواسيب</button>
+                <button onclick="filterCategory('الأجهزة اللوحية')" class="filter-btn">الألواح & iPad</button>
+                <button onclick="filterCategory('الإكسسوارات الإلكترونية')" class="filter-btn">الإكسسوارات</button>
+            </div>
+
+            <div class="product-grid" id="productGridContainer">
+                <!-- المنتجات تولد تلقائياً بواسطة الجافاسكربت -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= صفحة المفضلة ================= -->
+    <main id="wishlist-page-section" class="page-section">
+        <section class="container">
+            <h2 class="section-title">قائمة أمنياتك ❤️</h2>
+            <div class="product-grid" id="wishlistGridContainer">
+                <!-- منتجات المفضلة تظهر هنا -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= صفحة من نحن ================= -->
+    <main id="about-section" class="page-section">
+        <section class="about-container">
+            <div class="about-header">
+                <h2>عن شركة Webenit</h2>
+                <p>نحن لسنا مجرد متجر إلكتروني، بل شريكك الموثوق لبناء مستقبل تقني متكامل.</p>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-box">
+                    <i class="fa fa-eye-dash"></i>
+                    <h3>رؤيتنا</h3>
+                    <p>أن نكون المنصة الأولى والأنسب في الأردن والشرق الأوسط لتقديم الحلول التقنية والأجهزة التعليمية والإلكترونية التي تسهل حياة الأفراد وتدعم مسيرة التعليم الرقمي بأسلوب عصري ومبتكر.</p>
+                </div>
+                <div class="about-box">
+                    <i class="fa fa-rocket"></i>
+                    <h3>رسالتنا</h3>
+                    <p>توفير أحدث التقنيات العالمية من هواتف وألواح تعليمية وحواسيب بجودة استثنائية وأسعار منافسة تناسب السوق الأردني، مع تقديم تجربة تسوق إلكتروني آمنة، ممتعة، وسريعة تضمن رضا العميل أولاً ودائماً.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= صفحة الدفع المطور والإنهاء ================= -->
+    <main id="checkout-section" class="page-section">
+        <section class="checkout-container">
+            <h2>إتمام عملية الشراء والدفع الإلكتروني</h2>
+            
+            <div class="checkout-split">
+                <!-- نموذج البيانات -->
+                <div class="checkout-form">
+                    <h3><i class="fa fa-user-shield"></i> بيانات الشحن والتوصيل</h3>
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="custName" placeholder="أدخل اسمك الثلاثي" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف (الأردني)</label>
+                        <input type="tel" id="custPhone" placeholder="07XXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>عنوان التوصيل بالتفصيل</label>
+                        <input type="text" id="custAddress" placeholder="المحافظة - الشارع - البناية" required>
+                    </div>
+
+                    <h3><i class="fa fa-credit-card"></i> طريقة الدفع الإلكتروني</h3>
+                    <div class="payment-methods">
+                        <label class="pay-option">
+                            <input type="radio" name="payment" value="visa" checked>
+                            <span><i class="fab fa-cc-visa"></i> بطاقة ائتمان (Visa/Mastercard)</span>
+                        </label>
+                        <label class="pay-option">
+                            <input type="radio" name="payment" value="wallet">
+                            <span><i class="fa fa-wallet"></i> المحافظ الإلكترونية (ZainCash / Umniah Cash / CliQ)</span>
+                        </label>
+                        <label class="pay-option">
+                            <input type="radio" name="payment" value="cod">
+                            <span><i class="fa fa-truck"></i> الدفع عند الاستلام</span>
+                        </label>
+                    </div>
+                    
+                    <button class="btn-submit-order" onclick="processOrder()">تأكيد الطلب والدفع الآمن <i class="fa fa-lock"></i></button>
+                </div>
+
+                <!-- مخلص الفاتورة والكوبون -->
+                <div class="checkout-summary">
+                    <h3>ملخص الفاتورة</h3>
+                    <div id="checkout-items-list"></div>
+                    <hr>
+                    <div class="coupon-area">
+                        <label>هل لديك كود خصم؟</label>
+                        <div class="coupon-input-group">
+                            <input type="text" id="couponInput" placeholder="أدخل الكوبون هنا">
+                            <button onclick="applyCoupon()">تطبيق</button>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="final-total">المجموع النهائي: <span id="checkout-total-price">0</span> JOD</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= سلة المشتريات الجانبية ================= -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>سلة المشتريات <i class="fa fa-shopping-bag"></i></h3>
+            <button onclick="toggleCart()" class="close-cart-btn">&times;</button>
+        </div>
+        <div id="cart-items">
+            <!-- عناصر السلة تضاف هنا -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">المجموع: <span id="total-price">0</span> JOD</div>
+            <button class="checkout-btn" onclick="goToCheckout()">الانتقال لصفحة الدفع <i class="fa fa-arrow-left"></i></button>
+        </div>
+    </div>
+
+    <!-- ================= تذييل الموقع (Footer) ================= -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h4>Webenit</h4>
+                <p>متجركم الإلكتروني المعتمد لكافة الأجهزة والحلول البرمجية والتعليمية الذكية.</p>
+            </div>
+            <div class="footer-contact">
+                <h4>قنوات التواصل المباشر</h4>
+                <p><i class="fa fa-envelope"></i> البريد الإلكتروني: <a href="mailto:info@webenit.com">info@webenit.com</a></p>
+                <p><i class="fa fa-phone"></i> الدعم الفني: +962 7 9000 0000</p>
+            </div>
+            <div class="footer-social">
+                <h4>تابعونا على منصاتنا</h4>
+                <div class="social-icons">
+                    <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <p class="copy">&copy; 2026 Webenit. جميع الحقوق محفوظة | صُمم بكل حب باللون الوردي والأبيض</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
